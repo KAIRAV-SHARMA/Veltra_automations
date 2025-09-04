@@ -1345,7 +1345,7 @@
               <span class="founder__name">Rachit Mehta</span>
             </a>
             <div class="founder__phone">
-              <a href="tel:+917626943916" aria-label="Call Rachit Mehta at +91 7626943916">📞 +91 7626943916</a>
+              <a href="tel:+917626943916" aria-label="Call Rachit Mehta at +91 7626943916">+91 7626943916</a>
             </div>
           </div>
 
@@ -1366,7 +1366,7 @@
               <span class="founder__name">Kairav Sharma</span>
             </a>
             <div class="founder__phone">
-              <a href="tel:+918968149907" aria-label="Call Kairav Sharma at +91 8968149907">📞 +91 8968149907</a>
+              <a href="tel:+918968149907" aria-label="Call Kairav Sharma at +91 8968149907">+91 8968149907</a>
             </div>
           </div>
         </div>
@@ -1657,6 +1657,21 @@
       }
     }
 
+    /* Mobile-specific contact grid styling */
+    @media (max-width: 767px) {
+      .contact__grid {
+        gap: clamp(24px, 4vw, 32px);
+      }
+      
+      .contact__right {
+        gap: 16px;
+      }
+      
+      .founder-item {
+        gap: 20px; /* Reduce gap between LinkedIn and phone on mobile */
+      }
+    }
+
     /* LEFT COLUMN (Primary CTA) */
     .contact__left{
       display: grid;
@@ -1815,7 +1830,48 @@
       color: var(--text);
       opacity: 0.8;
       text-align: left; /* ensure left alignment */
-      padding: 4px 0;
+      padding: 12px 14px; /* Match LinkedIn bar padding */
+    }
+
+    /* Ensure phone numbers are properly styled across all screen sizes */
+    .founder__phone a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: inline-block;
+    }
+
+    /* Add single telephone icon via CSS to prevent duplication */
+    .founder__phone a::before {
+      content: "📞 ";
+      margin-right: 0;
+    }
+    
+    .founder__phone a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile-specific styling for phone numbers */
+    @media (max-width: 768px) {
+      .founder__phone {
+        text-align: left;
+        margin-left: 0;
+        padding: 12px 14px; /* Keep same padding as LinkedIn bar */
+      }
+      
+      .founder__phone a {
+        display: inline-block;
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    /* Tablet-specific styling */
+    @media (min-width: 769px) and (max-width: 991px) {
+      .founder__phone {
+        text-align: left;
+        padding: 12px 14px; /* Keep same padding as LinkedIn bar */
+      }
     }
 
     /* ===========================
