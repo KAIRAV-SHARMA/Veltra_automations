@@ -733,10 +733,12 @@
     /* Ensure cards are visible by default on mobile */
     opacity: 1;
     transform: translateY(0) scale(1);
+    /* Prevent any scaling animations on mobile */
+    transition: none;
   }
   
   .service-card:hover {
-    transform: translateY(-6px) scale(1.005);
+    transform: translateY(0) scale(1); /* No scaling on mobile */
   }
   
   /* Reduce shadow complexity on mobile for performance */
@@ -761,10 +763,12 @@
   .service-card {
     --spotlight-size: 120px;
     padding: 16px;
+    /* Prevent any scaling animations on small mobile */
+    transition: none;
   }
   
   .service-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(0) scale(1); /* No scaling on small mobile */
   }
 }
 
@@ -878,6 +882,17 @@
     display: none !important;
   }
   
+  /* Prevent any scaling animations on mobile to maintain consistent sizing */
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  /* Allow only essential transitions for user interactions */
+  .btn, .btn--primary, .btn--ghost, .nav-links a, .hamburger {
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+  }
+  
   /* Show mobile hero image only on mobile */
   .hero-visual-mobile {
     display: block;
@@ -888,10 +903,15 @@
     position: relative;
     width: calc(100vw - 15px);
     height: 50vh;
+    min-height: 280px;
+    max-height: 400px;
     margin-left: calc(50% - 50vw + 15px);
     overflow: visible;
     z-index: 1;
     background: transparent;
+    /* Prevent any size changes */
+    transition: none;
+    will-change: auto;
   }
 
   /* Remove vignette overlay to let page background show through */
@@ -923,10 +943,10 @@
     width: auto;
     object-fit: contain;
     object-position: right center;
-    transform: scale(1.06);
+    transform: scale(1.0); /* Fixed scale to prevent size changes */
     filter: brightness(1) contrast(1.05);
-    will-change: transform;
-    animation: floatY 8s ease-in-out infinite;
+    will-change: auto; /* Remove will-change to prevent layout shifts */
+    animation: none; /* Remove animation to prevent size changes */
     background: transparent;
     mix-blend-mode: normal;
     z-index: 2;
@@ -1255,25 +1275,30 @@ html {
 
 /* FAQ Answer Panel */
 .faq-item__answer {
-  padding: 16px 16px 16px;
+  padding: 32px 16px 16px; /* 32px top (16px question spacing + 16px line spacing), 16px left/right, 16px bottom */
   max-height: 0;
   overflow: visible;
   opacity: 0;
   transform: translateY(-4px);
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  /* border-top removed to prevent duplicate lines - using animated ivory line instead */
   transition: max-height var(--trans, 360ms cubic-bezier(0.22, 0.61, 0.36, 1)), opacity var(--trans, 360ms cubic-bezier(0.22, 0.61, 0.36, 1)), transform var(--trans, 360ms cubic-bezier(0.22, 0.61, 0.36, 1));
   /* Ensure smooth height transitions */
   will-change: max-height, opacity, transform;
   position: relative;
+  /* Extend to card edges for line positioning */
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 /* Animated Ivory Line Above Answer */
 .faq-item__answer::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -41px;
-  width: calc(100% + 57px);
+  top: 16px; /* 16px from top of answer panel (creates 16px spacing from question) */
+  left: 0;
+  right: 0;
   height: 1px;
   background: linear-gradient(90deg, #FFFFF0 0%, #FDFFF5 50%, #FFFFF0 100%);
   transform: scaleX(0);
@@ -1293,7 +1318,8 @@ html {
 }
 
 .faq-item__answer p {
-  margin: 11px 0 0;
+  margin: 0; /* No margin needed since line spacing is handled by panel padding */
+  padding-left: 16px; /* 16px left padding from margin for desktop */
   line-height: 1.75;
   color: #e0e0e0;
   font-size: clamp(0.95rem, 1.2vw, 1rem);
@@ -1334,7 +1360,21 @@ html {
   }
   
   .faq-item__answer {
-    padding: 14px 14px 14px;
+    /* Extend to card edges for line positioning on mobile */
+    margin-left: -14px;
+    margin-right: -14px;
+    /* Clean padding structure: 28px top (14px question spacing + 14px line spacing), 14px left/right, 14px bottom */
+    padding: 28px 14px 14px 14px; /* top right bottom left */
+  }
+  
+  .faq-item__answer p {
+    margin: 0;
+    padding: 14px 0 0 14px; /* 14px top padding for line spacing, 14px left padding from margin */
+  }
+  
+  /* Position the ivory line 14px from top of answer panel (after question spacing) */
+  .faq-item__answer::before {
+    top: 14px; /* 14px from top of answer panel (creates 14px spacing from question) */
   }
 }
 
@@ -1451,6 +1491,21 @@ html {
   
   .faq-item__answer {
     padding: 14px 14px 14px;
+    /* Extend to card edges for line positioning on small mobile */
+    margin-left: -14px;
+    margin-right: -14px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  
+  .faq-item__answer p {
+    margin: 0;
+    padding: 14px 0 0 14px; /* 14px top padding for line spacing, 14px left padding from margin */
+  }
+  
+  /* Position the ivory line 14px from top of answer panel (after question spacing) */
+  .faq-item__answer::before {
+    top: 14px; /* 14px from top of answer panel (creates 14px spacing from question) */
   }
   
   .faq-item__q {

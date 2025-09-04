@@ -3678,7 +3678,10 @@
       function setHeight() {
         var el = hero.querySelector('.hero-visual-mobile');
         if (el) {
-          el.style.height = (Math.max(0.5 * window.innerHeight, 280) - 125) + 'px';
+          // Fixed height to prevent size changes
+          el.style.height = '50vh';
+          el.style.minHeight = '280px';
+          el.style.maxHeight = '400px';
         }
       }
       setHeight();
